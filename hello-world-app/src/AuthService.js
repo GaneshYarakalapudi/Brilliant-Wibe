@@ -1,0 +1,12 @@
+import axios from 'axios';
+const API='http://localhost:9060';
+const client=axios.create({baseURL:API});
+client.interceptors.request.use(config=>{const token=localStorage.getItem('studenthub_token');if(token)config.headers.Authorization=`Bearer ${token}`;return config;});
+export const login=async(login,password)=>{const {data}=await client.post('/auth/login',{login,password});localStorage.setItem('studenthub_token',data.token);localStorage.setItem('studenthub_role',data.role);localStorage.setItem('studenthub_name',data.name);return data;};
+export const registerStudent=data=>client.post('/auth/register/student',data);
+export const loginAdmin=async(email,password)=>{const {data}=await client.post('/auth/admin/login',{email,password});localStorage.setItem('studenthub_token',data.token);localStorage.setItem('studenthub_role',data.role);localStorage.setItem('studenthub_name',data.name);return data;};
+export const registerAdmin=(data,initialSetup=false)=>client.post(initialSetup?'/auth/admin/setup':'/auth/admin',data);
+export const logout=()=>{localStorage.removeItem('studenthub_token');localStorage.removeItem('studenthub_role');localStorage.removeItem('studenthub_name');};
+export const isLoggedIn=()=>Boolean(localStorage.getItem('studenthub_token'));
+export const role=()=>localStorage.getItem('studenthub_role');
+export default client;

@@ -1,0 +1,2 @@
+package com.b78.studentapp.repository;import com.b78.studentapp.entity.StudyNote;import java.util.List;import org.springframework.data.jpa.repository.JpaRepository;
+public interface StudyNoteRepository extends JpaRepository<StudyNote,Long>{List<StudyNote> findAllByOrderByUploadedAtDesc();List<StudyNote> findByDepartmentIgnoreCaseOrDepartmentIgnoreCaseOrderByUploadedAtDesc(String department,String all);}

@@ -1,0 +1,10 @@
+# Local tooling and generated output
+.m2/
+.vscode/
+**/target/
+**/node_modules/
+**/build/
+**/coverage/
+**/*.log
+.DS_Store
+Thumbs.db
